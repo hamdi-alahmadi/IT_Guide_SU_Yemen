@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📸 تشغيل الكاميرا تلقائيًا</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #eee;
+      text-align: center;
+      padding: 20px;
+    }
+    video {
+      width: 90%;
+      max-width: 600px;
+      border: 4px solid #4caf50;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    #error {
+      color: #ff5555;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📷 تشغيل الكاميرا تلقائيًا</h1>
+  <video id="camera-stream" autoplay playsinline></video>
+  <p id="error"></p>
+
+  <script>
+    async function startCamera() {
+      const video = document.getElementById('camera-stream');
+      const errorMsg = document.getElementById('error');
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (error) {
+        console.error('حدث خطأ أثناء الوصول للكاميرا:', error);
+        errorMsg.textContent = '⚠️ لم يتم الوصول إلى الكاميرا. تحقق من الإذن أو الإعدادات.';
+      }
+    }
+
+    // تشغيل الكاميرا تلقائيًا عند تحميل الصفحة
+    window.addEventListener('load', startCamera);
+  </script>
+</body>
+</html>
